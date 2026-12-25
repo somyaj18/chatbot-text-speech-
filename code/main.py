@@ -1,3 +1,4 @@
+import os
 import livekit
 import groq
 import speech_recognition as sr
@@ -6,11 +7,14 @@ from livekit import rtc
 
 # LiveKit API Setup
 LIVEKIT_HOST = "wss://chatbot-project-uf8m6m3f.livekit.cloud"
-LIVEKIT_API_KEY = "APIL5eP4M7tXaZX"
-LIVEKIT_API_SECRET = "IEk1Wa1PYr6tfJm9wXAMupG7DylWMPMxPQfXqfoI2yUB"
+LIVEKIT_API_KEY = os.environ.get("LIVEKIT_API_KEY")
+LIVEKIT_API_SECRET = os.environ.get("LIVEKIT_API_SECRET")
 
 # OpenAI API Setup
-groq_api_key = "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"
+groq_api_key = os.environ.get("GROQ_API_KEY")
+if not all([LIVEKIT_API_KEY, LIVEKIT_API_SECRET, groq_api_key]):
+    raise RuntimeError("Missing required environment variables: LIVEKIT_API_KEY, LIVEKIT_API_SECRET, GROQ_API_KEY (see .env.example).")
+    
 client = groq.Groq(api_key=groq_api_key)
 # Speech Recognition
 recognizer = sr.Recognizer()
